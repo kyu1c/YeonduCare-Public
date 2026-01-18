@@ -1,13 +1,116 @@
-# 🌱 YeonduCare (연두케어)
+# 🌱 YeonduCare
 
-**스마트 재활 관리 및 의료진 모니터링 플랫폼**  
-**Smart Rehabilitation Management Platform for Patients and Doctors**
+**Smart Rehabilitation Management Platform for Patients and Professionals**
+
+YeonduCare is an integrated solution designed to bridge the gap between rehabilitation patients and medical professionals, ensuring efficient treatment management. Ideally suited for spinal cord injury (SCI) and general rehabilitation contexts, it offers a seamless connection through two dedicated interfaces.
+
+*   **Patients** track their daily condition, pain levels, and rehabilitation exercises via the **Mobile App**, receiving instant AI-powered feedback.
+*   **Medical Professionals** monitor real-time data, visualize trends, and detect high-risk signals through the **Admin Web Dashboard**.
+
+---
+
+## 📱 Project Overview
+
+This project consists of two main clients sharing a single Supabase backend:
+
+1.  **Mobile App (Patients)**: Built with React Native & Expo. Allows patients to log VAS pain scores, emotional states, and diary entries. It leverages Google Gemini AI to provide empathetic and clinical feedback.
+2.  **Admin Web (Doctors/Admins)**: Performed with React & Vite. A comprehensive dashboard to view patient statistics, generate AI clinical summaries, and manage risk assessments.
+
+---
+
+## 🛠 Tech Stack
+
+### 📱 Mobile App (Root Directory)
+*   **Framework**: [React Native](https://reactnative.dev/) / [Expo SDK 54](https://expo.dev/)
+*   **Language**: TypeScript
+*   **Styling**: [NativeWind](https://www.nativewind.dev/) (TailwindCSS)
+*   **AI Engine**: Google Gemini API
+*   **State Management**: Zustand
+
+### 🖥️ Admin Web (`/admin-web`)
+*   **Framework**: [React 19](https://react.dev/) / [Vite](https://vitejs.dev/)
+*   **Language**: TypeScript
+*   **Styling**: [TailwindCSS 4](https://tailwindcss.com/)
+*   **Visualization**: Recharts
+*   **Routing**: React Router v7
+
+### ☁️ Backend & Infrastructure
+*   **BaaS**: [Supabase](https://supabase.com/) (PostgreSQL, Auth, Realtime)
+*   **Serverless**: Supabase Edge Functions (Deno)
+
+---
+
+## 🚀 Getting Started
+
+We provide an **One-Page Setup** script to automate configuration. You don't need to manually create `.env` files or edit SQL dumps.
+
+### 1. Unified Setup ✨
+1.  **Prepare API Keys**:
+    *   **Supabase**: Get your `Project URL` and `Anon Key` from [Supabase Dashboard](https://supabase.com/dashboard/project/_/settings/api).
+    *   **Gemini**: Get your API Key from [Google AI Studio](https://aistudio.google.com/).
+
+2.  **Configure `setup.json`**:
+    *   Open `setup.json` in the root directory.
+    *   Fill in your `project_url`, `anon_key`, and `gemini_api_key`.
+
+3.  **Run the Setup Script**:
+    ```bash
+    npm run setup
+    ```
+    *   This will automatically generate `.env` files for both Mobile and Web apps.
+    *   It also generates a `supabase/final_schema.sql` file with your specific credentials injected.
+
+### 2. Database Setup
+1.  Go to the **SQL Editor** in your Supabase Dashboard.
+2.  Open the auto-generated `supabase/final_schema.sql` (created in step 1).
+3.  Copy and Paste the content into the editor and click **Run**.
+    *   *This sets up all tables, RLS policies, and triggers.*
+
+### 3. Run Application
+
+#### 📱 Mobile App
+```bash
+npm install
+npm start
+# Scan the QR code with your phone or press 'i' for iOS Simulator
+```
+
+#### 🖥️ Admin Web
+```bash
+cd admin-web
+npm install
+npm run dev
+# Open http://localhost:5173
+```
+
+---
+
+## ✨ Key Features
+
+### Patient App
+*   **Daily Health Log**: Track Pain (VAS), Mood, and rehabilitation activities.
+*   **AI Companion**: "Dr. Yeondu" provides warm, clinically relevant feedback using Generative AI.
+*   **Functional Assessment**: Log walking distance, fall incidents, and medication side effects.
+*   **Visual History**: Calendar view to track progress over time.
+
+### Admin Dashboard
+*   **Patient Monitoring**: Real-time list of patients with "High Risk" flags.
+*   **Data Visualization**: interactive charts for pain trends and rehabilitation consistency.
+*   **AI Clinical Summary**: Auto-generated summaries of patient diaries for quick medical review.
+
+---
+
+<br><br><br>
+
+# 🌱 YeonduCare (연두케어) - Korean Version
+
+**스마트 재활 관리 및 의료진 모니터링 플랫폼**
 
 YeonduCare는 재활 환자와 의료진 간의 간극을 줄이고, 효율적인 치료 관리를 돕기 위해 설계된 통합 솔루션입니다. 환자는 모바일 앱을 통해 일상적인 상태와 재활 기록을 남기고 AI 피드백을 받을 수 있으며, 의료진은 관리자 웹 대시보드를 통해 환자의 데이터를 실시간으로 모니터링하고 분석할 수 있습니다.
 
 ---
 
-## 📱 Project Overview (프로젝트 개요)
+## 📱 프로젝트 개요
 
 이 프로젝트는 크게 두 가지 클라이언트로 구성되어 있습니다:
 
@@ -16,7 +119,7 @@ YeonduCare는 재활 환자와 의료진 간의 간극을 줄이고, 효율적�
 
 ---
 
-## 🛠 Tech Stack (기술 스택)
+## 🛠 기술 스택
 
 ### 📱 Mobile App (Root Directory)
 *   **Framework**: [React Native](https://reactnative.dev/) / [Expo SDK 54](https://expo.dev/)
@@ -39,7 +142,7 @@ YeonduCare는 재활 환자와 의료진 간의 간극을 줄이고, 효율적�
 
 ---
 
-## 🚀 Getting Started (설치 및 실행 가이드)
+## 🚀 설치 및 실행 가이드
 
 이 프로젝트를 로컬 환경에서 실행하기 위한 단계별 가이드입니다.
 
@@ -90,7 +193,7 @@ npm run dev
 
 ---
 
-## ✨ Key Features (주요 기능)
+## ✨ 주요 기능
 
 ### Patient App
 *   **Daily Log**: 통증 레벨(VAS), 기분, 일기 작성
