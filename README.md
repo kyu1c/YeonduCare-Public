@@ -43,68 +43,48 @@ YeonduCare는 재활 환자와 의료진 간의 간극을 줄이고, 효율적�
 
 이 프로젝트를 로컬 환경에서 실행하기 위한 단계별 가이드입니다.
 
-### 1. Supabase Setup (데이터베이스 구축)
-이 프로젝트를 실행하려면 Supabase 프로젝트가 필요합니다.
+### 1. Unified Setup (간편 설정) ✨
+이 프로젝트는 복잡한 설정을 한 곳에서 관리할 수 있도록 자동화된 스크립트를 제공합니다.
 
-1.  [Supabase](https://supabase.com/)에서 새 프로젝트를 생성합니다.
-2.  프로젝트 대시보드의 **SQL Editor** 메뉴로 이동합니다.
-3.  이 리포지토리의 `supabase/full_schema_dump.sql` 파일 내용을 복사합니다.
-4.  **⚠️ 중요: `full_schema_dump.sql` 파일 내의 `trigger_analyze_diary` 함수 부분을 찾아 아래 내용을 수정해야 합니다:**
-    *   `url`: 본인의 Supabase Project URL로 변경
-    *   `Authorization`: 본인의 Supabase Anon Key로 변경
-5.  수정한 SQL을 실행(**Run**)하여 테이블과 함수를 생성합니다.
-6.  **Edge Functions 배포**:
-    *   `supabase/functions` 폴더 내의 함수들을 배포해야 AI 기능이 정상 작동합니다.
-    *   Supabase CLI를 사용하여 배포: `supabase functions deploy`
-    *   Supabase 대시보드에서 `GEMINI_API_KEY`를 Secret으로 등록해야 합니다: `supabase secrets set GEMINI_API_KEY=your_key`
+1.  **필요한 키 준비**:
+    *   **Supabase Project URL & Anon Key**: Supabase 대시보드 > Project Settings > API
+    *   **Gemini API Key**: [Google AI Studio](https://aistudio.google.com/)
+
+2.  **설정 파일 입력**:
+    *   프로젝트 루트에 있는 `setup.json` 파일을 엽니다.
+    *   `project_url`, `anon_key`, `gemini_api_key` 값을 입력하고 저장합니다.
+
+3.  **설정 스크립트 실행**:
+    ```bash
+    npm run setup
+    ```
+    *   이 명령어를 실행하면 **모바일용 `.env`**, **웹용 `.env`**, 그리고 **SQL 스키마 파일**이 자동으로 생성됩니다.
 
 ---
 
-### 2. Environment Setup (환경 변수 설정)
-민감한 정보(API Key 등)는 코드에 포함되지 않으므로, 각 환경에 맞는 `.env` 파일을 생성해야 합니다.
+### 2. Database Setup (데이터베이스 구축)
 
-#### 📱 Mobile App (`/`)
-1.  루트 디렉토리의 `.env.example` 파일을 복사하여 `.env` 파일 생성
-2.  아래 내용을 본인의 키값으로 채워주세요:
-    ```env
-    EXPO_PUBLIC_SUPABASE_URL=https://[YOUR_PROJECT_ID].supabase.co
-    EXPO_PUBLIC_SUPABASE_ANON_KEY=[YOUR_ANON_KEY]
-    EXPO_PUBLIC_GEMINI_API_KEY=[YOUR_GOOGLE_GEMINI_KEY]
-    ```
+1.  [Supabase](https://supabase.com/) 대시보드의 **SQL Editor**로 이동합니다.
+2.  위 단계에서 자동 생성된 `supabase/final_schema.sql` 파일을 엽니다. (스크립트가 이미 사용자의 URL과 Key를 내부에 적용해 두었습니다!)
+3.  내용을 복사하여 SQL Editor에 붙여넣고 **Run**을 실행하면 끝입니다.
 
-#### 🖥️ Admin Web (`/admin-web`)
-1.  `admin-web` 디렉토리의 `.env.example` 파일을 복사하여 `.env` 파일 생성
-2.  아래 내용을 본인의 키값으로 채워주세요:
-    ```env
-    VITE_SUPABASE_URL=https://[YOUR_PROJECT_ID].supabase.co
-    VITE_SUPABASE_ANON_KEY=[YOUR_ANON_KEY]
-    VITE_GEMINI_API_KEY=[YOUR_GOOGLE_GEMINI_KEY]
-    ```
+**(AI 기능 활성화 - 선택사항)**
+*   Edge Functions를 배포하려면: `supabase functions deploy`
 
 ---
 
-### 3. Mobile App Run (모바일 앱 실행)
+### 3. Run Application (앱 실행)
 
+#### 📱 Mobile App
 ```bash
-# 1. 의존성 설치
 npm install
-
-# 2. 앱 실행 (환경변수 설정 후)
 npm start
 ```
 
----
-
-### 4. Admin Web Run (관리자 웹 실행)
-
+#### 🖥️ Admin Web
 ```bash
-# 1. 웹 디렉토리로 이동
 cd admin-web
-
-# 2. 의존성 설치
 npm install
-
-# 3. 개발 서버 실행 (환경변수 설정 후)
 npm run dev
 ```
 
