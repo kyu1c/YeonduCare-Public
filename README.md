@@ -2,7 +2,9 @@
 
 **Smart Rehabilitation Management Platform for Patients and Professionals**
 
-YeonduCare is an integrated solution designed to bridge the gap between rehabilitation patients and medical professionals, ensuring efficient treatment management. Ideally suited for spinal cord injury (SCI) and general rehabilitation contexts, it offers a seamless connection through two dedicated interfaces.
+**Case Study:** [kyu1c.github.io/projects/yeondu-care](https://kyu1c.github.io/projects/yeondu-care/)
+
+YeonduCare is an integrated solution designed to connect daily home rehabilitation logs with brief clinical visits. Ideally suited for spinal cord injury (SCI) and general rehabilitation contexts, it offers a seamless connection through two dedicated interfaces.
 
 *   **Patients** track their daily condition, pain levels, and rehabilitation exercises via the **Mobile App**, receiving instant AI-powered feedback.
 *   **Medical Professionals** monitor real-time data, visualize trends, and detect high-risk signals through the **Admin Web Dashboard**.
@@ -14,7 +16,7 @@ YeonduCare is an integrated solution designed to bridge the gap between rehabili
 This project consists of two main clients sharing a single Supabase backend:
 
 1.  **Mobile App (Patients)**: Built with React Native & Expo. Allows patients to log VAS pain scores, emotional states, and diary entries. It leverages Google Gemini AI to provide empathetic and clinical feedback.
-2.  **Admin Web (Doctors/Admins)**: Performed with React & Vite. A comprehensive dashboard to view patient statistics, generate AI clinical summaries, and manage risk assessments.
+2.  **Admin Web (Doctors/Admins)**: Built with React 19 & Vite. A comprehensive dashboard to view patient statistics, generate AI clinical summaries, and manage risk assessments.
 
 ---
 
@@ -42,7 +44,7 @@ This project consists of two main clients sharing a single Supabase backend:
 
 ## 🚀 Getting Started
 
-We provide an **One-Page Setup** script to automate configuration. You don't need to manually create `.env` files or edit SQL dumps.
+We provide a **unified setup** script to automate configuration. You don't need to manually create `.env` files or edit SQL dumps.
 
 ### 1. Unified Setup ✨
 1.  **Prepare API Keys**:
@@ -95,8 +97,10 @@ npm run dev
 
 ### Admin Dashboard
 *   **Patient Monitoring**: Real-time list of patients with "High Risk" flags.
-*   **Data Visualization**: interactive charts for pain trends and rehabilitation consistency.
+*   **Data Visualization**: Interactive charts for pain trends and rehabilitation consistency.
 *   **AI Clinical Summary**: Auto-generated summaries of patient diaries for quick medical review.
+
+> **Note:** Research prototype built for rehabilitation support; not intended for clinical diagnosis or medical treatment.
 
 ---
 
@@ -105,6 +109,8 @@ npm run dev
 # 🌱 YeonduCare (연두케어) - Korean Version
 
 **스마트 재활 관리 및 의료진 모니터링 플랫폼**
+
+**케이스 스터디:** [kyu1c.github.io/projects/yeondu-care](https://kyu1c.github.io/projects/yeondu-care/)
 
 YeonduCare는 재활 환자와 의료진 간의 간극을 줄이고, 효율적인 치료 관리를 돕기 위해 설계된 통합 솔루션입니다. 환자는 모바일 앱을 통해 일상적인 상태와 재활 기록을 남기고 AI 피드백을 받을 수 있으며, 의료진은 관리자 웹 대시보드를 통해 환자의 데이터를 실시간으로 모니터링하고 분석할 수 있습니다.
 
@@ -205,6 +211,8 @@ npm run dev
 *   **Integrated Monitoring**: 전체 환자 목록 및 위험군 필터링
 *   **Statistics**: 통증 추이, 기분 변화, 재활 수행도를 차트로 시각화
 *   **AI Summary**: 환자의 장기 데이터를 AI가 요약하여 의료진에게 제공
+
+> **참고:** 재활 지원을 위한 연구 프로토타입이며, 의학적 진단이나 치료를 대체하지 않습니다.
 
 ---
 
